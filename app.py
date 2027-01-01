@@ -521,4 +521,67 @@ else:
         col1.metric("Orders", str(st.session_state.total_orders))
         col2.metric("Revenue", "PKR " + str(round(st.session_state.total_revenue, 2)))
         col3.metric("Avg Order", "PKR " + str(round(avg_order, 2)))
-        col4.metric("Discounts", "PKR
+                col4.metric("Discounts", "PKR " + str(round(st.session_state.total_discounts, 2)))
+
+        st.markdown("---")
+        st.write("**Units Sold Bar Chart (`#`)**")
+
+        bar1 = ""
+        for i in range(st.session_state.sold1):
+            bar1 += "#"
+        bar2 = ""
+        for i in range(st.session_state.sold2):
+            bar2 += "#"
+        bar3 = ""
+        for i in range(st.session_state.sold3):
+            bar3 += "#"
+        bar4 = ""
+        for i in range(st.session_state.sold4):
+            bar4 += "#"
+        bar5 = ""
+        for i in range(st.session_state.sold5):
+            bar5 += "#"
+
+        st.text(st.session_state.name1 + " (" + str(st.session_state.sold1) + "): " + bar1)
+        st.text(st.session_state.name2 + " (" + str(st.session_state.sold2) + "): " + bar2)
+        st.text(st.session_state.name3 + " (" + str(st.session_state.sold3) + "): " + bar3)
+        st.text(st.session_state.name4 + " (" + str(st.session_state.sold4) + "): " + bar4)
+        st.text(st.session_state.name5 + " (" + str(st.session_state.sold5) + "): " + bar5)
+
+        best_name = "None yet"
+        best_qty = 0
+        if st.session_state.sold1 > best_qty:
+            best_qty = st.session_state.sold1
+            best_name = st.session_state.name1
+        if st.session_state.sold2 > best_qty:
+            best_qty = st.session_state.sold2
+            best_name = st.session_state.name2
+        if st.session_state.sold3 > best_qty:
+            best_qty = st.session_state.sold3
+            best_name = st.session_state.name3
+        if st.session_state.sold4 > best_qty:
+            best_qty = st.session_state.sold4
+            best_name = st.session_state.name4
+        if st.session_state.sold5 > best_qty:
+            best_qty = st.session_state.sold5
+            best_name = st.session_state.name5
+
+        least_name = st.session_state.name1
+        least_qty = st.session_state.sold1
+        if st.session_state.sold2 < least_qty:
+            least_qty = st.session_state.sold2
+            least_name = st.session_state.name2
+        if st.session_state.sold3 < least_qty:
+            least_qty = st.session_state.sold3
+            least_name = st.session_state.name3
+        if st.session_state.sold4 < least_qty:
+            least_qty = st.session_state.sold4
+            least_name = st.session_state.name4
+        if st.session_state.sold5 < least_qty:
+            least_qty = st.session_state.sold5
+            least_name = st.session_state.name5
+
+        st.markdown("---")
+        st.success("Best Seller: " + best_name + " (" + str(best_qty) + " units sold)")
+        st.info("Least Selling: " + least_name + " (" + str(least_qty) + " units sold)")
+
