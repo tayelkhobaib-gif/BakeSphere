@@ -521,7 +521,7 @@ else:
         col1.metric("Orders", str(st.session_state.total_orders))
         col2.metric("Revenue", "PKR " + str(round(st.session_state.total_revenue, 2)))
         col3.metric("Avg Order", "PKR " + str(round(avg_order, 2)))
-                col4.metric("Discounts", "PKR " + str(round(st.session_state.total_discounts, 2)))
+        col4.metric("Discounts", "PKR " + str(round(st.session_state.total_discounts, 2)))
 
         st.markdown("---")
         st.write("**Units Sold Bar Chart (`#`)**")
